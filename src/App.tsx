@@ -402,26 +402,28 @@ export default function App() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
             >
-              {/* Org Search */}
-              <div className="relative mb-8">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" size={20} />
-                <input 
-                  type="text" 
-                  placeholder="Search organizations..." 
-                  className="w-full pl-12 pr-12 py-4 bg-white border border-zinc-200 rounded-2xl shadow-sm focus:ring-2 focus:ring-zinc-900 outline-none transition-all"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    aria-label="Clear organization search"
-                    className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-900 rounded-full hover:bg-zinc-100 transition-colors"
-                  >
-                    <X size={16} />
-                  </button>
-                )}
+              {/* Floating Org Search */}
+              <div className="sticky top-4 z-30 mb-8">
+                <div className="relative rounded-2xl bg-white/85 backdrop-blur-md shadow-lg shadow-zinc-900/5 border border-zinc-200/80 transition-all focus-within:ring-2 focus-within:ring-zinc-900 focus-within:bg-white">
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" size={20} />
+                  <input 
+                    type="text" 
+                    placeholder="Search organizations..." 
+                    className="w-full pl-12 pr-12 py-4 bg-transparent rounded-2xl outline-none"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Clear organization search"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-900 rounded-full hover:bg-zinc-100 transition-colors"
+                    >
+                      <X size={16} />
+                    </button>
+                  )}
+                </div>
               </div>
 
               {/* Org Grid */}
@@ -493,54 +495,56 @@ export default function App() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
             >
-              {/* Search & Filter Tabs */}
-              <div className="flex flex-col md:flex-row md:items-center gap-4 mb-8">
-                <div className="relative flex-1">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" size={20} />
-                  <input 
-                    type="text" 
-                    placeholder={`Search links, commands, or notes in ${activeOrg?.name}...`} 
-                    className="w-full pl-12 pr-12 py-3.5 bg-white border border-zinc-200 rounded-2xl shadow-sm focus:ring-2 focus:ring-zinc-900 outline-none transition-all"
-                    value={linkSearchQuery}
-                    onChange={(e) => setLinkSearchQuery(e.target.value)}
-                  />
-                  {linkSearchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setLinkSearchQuery('')}
-                      aria-label="Clear search"
-                      className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-900 rounded-full hover:bg-zinc-100 transition-colors"
-                    >
-                      <X size={16} />
-                    </button>
-                  )}
-                </div>
+              {/* Floating Search & Filter Tabs */}
+              <div className="sticky top-4 z-30 mb-8">
+                <div className="flex flex-col md:flex-row md:items-center gap-3 p-2 bg-white/85 backdrop-blur-md border border-zinc-200/80 rounded-2xl shadow-lg shadow-zinc-900/5">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" size={20} />
+                    <input 
+                      type="text" 
+                      placeholder={`Search links, commands, or notes in ${activeOrg?.name}...`} 
+                      className="w-full pl-11 pr-11 py-2.5 bg-transparent rounded-xl focus:ring-2 focus:ring-zinc-900 outline-none transition-all"
+                      value={linkSearchQuery}
+                      onChange={(e) => setLinkSearchQuery(e.target.value)}
+                    />
+                    {linkSearchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setLinkSearchQuery('')}
+                        aria-label="Clear search"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-900 rounded-full hover:bg-zinc-100 transition-colors"
+                      >
+                        <X size={16} />
+                      </button>
+                    )}
+                  </div>
 
-                {/* Filter Tabs */}
-                <div className="inline-flex p-1.5 bg-white border border-zinc-200 rounded-2xl shadow-sm self-start md:self-auto">
-                  {([
-                    { id: 'all', label: 'All', count: totalItemsInOrg },
-                    { id: 'links', label: 'Links', count: orgLinks.length },
-                    { id: 'commands', label: 'Commands', count: orgCommands.length },
-                  ] as const).map(tab => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setActiveOrgTab(tab.id)}
-                      className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5 ${
-                        activeOrgTab === tab.id
-                          ? 'bg-zinc-900 text-white shadow-sm'
-                          : 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50'
-                      }`}
-                    >
-                      <span>{tab.label}</span>
-                      <span className={`text-xs px-1.5 py-0.5 rounded-md ${
-                        activeOrgTab === tab.id ? 'bg-zinc-800 text-zinc-200' : 'bg-zinc-100 text-zinc-500'
-                      }`}>
-                        {tab.count}
-                      </span>
-                    </button>
-                  ))}
+                  {/* Filter Tabs */}
+                  <div className="inline-flex p-1 bg-zinc-100/80 rounded-xl self-start md:self-auto shrink-0">
+                    {([
+                      { id: 'all', label: 'All', count: totalItemsInOrg },
+                      { id: 'links', label: 'Links', count: orgLinks.length },
+                      { id: 'commands', label: 'Commands', count: orgCommands.length },
+                    ] as const).map(tab => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveOrgTab(tab.id)}
+                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
+                          activeOrgTab === tab.id
+                            ? 'bg-zinc-900 text-white shadow-sm'
+                            : 'text-zinc-600 hover:text-zinc-900 hover:bg-white/60'
+                        }`}
+                      >
+                        <span>{tab.label}</span>
+                        <span className={`text-xs px-1.5 py-0.5 rounded-md ${
+                          activeOrgTab === tab.id ? 'bg-zinc-800 text-zinc-200' : 'bg-white text-zinc-500'
+                        }`}>
+                          {tab.count}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
